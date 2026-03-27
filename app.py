@@ -1,3 +1,4 @@
+import os
 from flask import Flask
 
 app = Flask(__name__)
@@ -11,4 +12,6 @@ def health():
     return {"status": "healthy"}
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8080)
+    host = os.getenv("FLASK_HOST", "0.0.0.0")
+    port = int(os.getenv("FLASK_PORT", "8080"))
+    app.run(host=host, port=port)
